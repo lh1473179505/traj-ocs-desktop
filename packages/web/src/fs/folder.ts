@@ -42,22 +42,24 @@ export class Folder<T extends FolderType = FolderType> extends Entity implements
 
 	/** 递归查找 */
 	find<T extends BrowserType | FolderType>(type: T, uid: string): T extends BrowserType ? Browser : Folder {
-		let target = this.children[uid];
+		const target = this.children[uid];
 		if (target && target.type === type) {
 			return target as any;
-		} else {
-			for (const key in this.children) {
-				if (Object.prototype.hasOwnProperty.call(this.children, key)) {
-					const child = this.children[key];
-					if (child.type === 'folder') {
-						const res = child.find(type, uid);
-						target = target || res;
+		}
+
+		for (const key in this.children) {
+			if (Object.prototype.hasOwnProperty.call(this.children, key)) {
+				const child = this.children[key];
+				if (child.type === 'folder') {
+					const res = child.find(type, uid);
+					if (res) {
+						return res;
 					}
 				}
 			}
 		}
 
-		return target as any;
+		return undefined as any;
 	}
 
 	findAll<T extends EntityTypes, E = T extends BrowserType ? Browser : Folder>(handler: (entity: E) => boolean): E[] {
