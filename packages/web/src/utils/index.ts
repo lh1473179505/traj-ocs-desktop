@@ -40,8 +40,11 @@ export function jsonLint(jsonString: string) {
 		JSON.parse(jsonString);
 	} catch (e) {
 		const msg = (e as Error).message;
-		const match = msg.match(/Unexpected token(.*)in JSON at position (\d+)/);
-		const position = parseInt(match?.[2] || '0');
+		// 兼容旧版 V8 格式: Unexpected token ... in JSON at position N
+		// 兼容 Node 22+ 格式: Expected ... in JSON at position N (line ... column ...)
+		const match = msg.match(/(?:Unexpected token.+?|Expected.+?)in JSON at position (\d+)/);
+		if (!match) return;
+		const position = parseInt(match[1]);
 		let count = 0;
 		let line = 0;
 		for (const str of jsonString.split('\n')) {
@@ -49,7 +52,7 @@ export function jsonLint(jsonString: string) {
 
 			if (count >= position) {
 				return {
-					token: match?.[1],
+					token: match[0],
 					line
 				};
 			}
