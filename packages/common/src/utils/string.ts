@@ -6,7 +6,7 @@ export class StringUtils {
 
 	/** 删除换行符 */
 	static nowrap(str?: string) {
-		return str?.replace(/\n/g, '') || '';
+		return str?.replace(/\r\n|\r|\n/g, '') || '';
 	}
 
 	nowrap() {

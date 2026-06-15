@@ -24,5 +24,8 @@
 	"homepage": "https://github.com/ocsjs/ocs-desktop#readme",
 	"dependencies": {
 		"axios": "^0.25.0"
+	},
+	"devDependencies": {
+		"vitest": "~0.34.6"
 	}
 }
