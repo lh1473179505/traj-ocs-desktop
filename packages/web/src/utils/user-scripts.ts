@@ -2,6 +2,8 @@ import { Message } from '@arco-design/web-vue';
 import { remote } from './remote';
 import { store, StoreUserScript } from '../store';
 import { electron } from './node';
+import { getMetadataFromScript } from './parse-metadata';
+export { getMetadataFromScript };
 
 /**
  * 添加并且解析本地脚本
@@ -94,35 +96,6 @@ export async function addScriptFromUrl(url: string) {
 	}
 
 	return true;
-}
-
-function getMetadataFromScript(text: string) {
-	const metadata = text.match(/\/\/\s+==UserScript==([\s\S]+)\/\/\s+==\/UserScript==/)?.[1] || '';
-
-	if (metadata === '') {
-		return undefined;
-	} else {
-		const metadataList = (metadata.match(/\/\/\s+@(.+?)\s+(.*?)(?:\n|$)/g) || []).map((line) => {
-			const words = line.match(/[\S]+/g) || [];
-			return {
-				key: (words[1] || '').replace('@', ''),
-				value: words.slice(2).join(' ')
-			};
-		});
-
-		// 解析函数
-		const getMetadata = (key: string) => {
-			return metadataList.filter((l) => l.key === key).map((l) => l.value);
-		};
-
-		return {
-			authors: getMetadata('author').map((a) => ({ name: a, url: '' })) || [],
-			description: getMetadata('description')[0],
-			license: getMetadata('license')[0],
-			name: getMetadata('name')[0],
-			version: getMetadata('version')[0]
-		};
-	}
 }
 
 export function openScriptSource(script: StoreUserScript) {
