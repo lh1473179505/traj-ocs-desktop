@@ -64,7 +64,7 @@ export function date(time: number) {
 }
 
 export function datetime(time: number) {
-	return dayjs(time).format('YYYY-MM-DD hh:mm');
+	return dayjs(time).format('YYYY-MM-DD HH:mm');
 }
 
 /**
