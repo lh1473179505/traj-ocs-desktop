@@ -96,8 +96,10 @@ export async function addScriptFromUrl(url: string) {
 	return true;
 }
 
-function getMetadataFromScript(text: string) {
-	const metadata = text.match(/\/\/\s+==UserScript==([\s\S]+)\/\/\s+==\/UserScript==/)?.[1] || '';
+export function getMetadataFromScript(text: string) {
+	// 统一换行符，避免 CRLF 导致 metadata 值末尾带 \r
+	const normalized = text.replace(/\r\n/g, '\n');
+	const metadata = normalized.match(/\/\/\s+==UserScript==([\s\S]+)\/\/\s+==\/UserScript==/)?.[1] || '';
 
 	if (metadata === '') {
 		return undefined;
