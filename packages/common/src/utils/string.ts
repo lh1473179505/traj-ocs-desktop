@@ -4,9 +4,9 @@ export class StringUtils {
 		this._text = _text;
 	}
 
-	/** 删除换行符 */
+	/** 删除换行符（\r\n、\r、\n） */
 	static nowrap(str?: string) {
-		return str?.replace(/\n/g, '') || '';
+		return str?.replace(/[\r\n]+/g, '') || '';
 	}
 
 	nowrap() {
