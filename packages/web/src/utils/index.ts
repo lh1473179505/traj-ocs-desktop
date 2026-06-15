@@ -1,6 +1,5 @@
 import { h } from 'vue';
 import { store } from '../store';
-import dayjs from 'dayjs';
 import { Message, Modal } from '@arco-design/web-vue';
 import { remote } from './remote';
 import { notify } from './notify';
@@ -9,6 +8,8 @@ import MarkdownText from '../components/MarkdownText.vue';
 import { OCSApi } from '@ocs-desktop/common/src/api';
 import axios from 'axios';
 import { Infos } from '@ocs-desktop/common';
+
+export { date, datetime } from './datetime';
 
 const { ipcRenderer } = electron;
 
@@ -59,13 +60,6 @@ export function jsonLint(jsonString: string) {
 	}
 }
 
-export function date(time: number) {
-	return dayjs(time).format('YYYY-MM-DD');
-}
-
-export function datetime(time: number) {
-	return dayjs(time).format('YYYY-MM-DD hh:mm');
-}
 
 /**
  * 获取远程通知
