@@ -275,6 +275,7 @@ export function setAlwaysOnTop() {
 }
 
 export function size(num: number) {
+	if (num === 0) return '0B';
 	return (
 		(
 			[
